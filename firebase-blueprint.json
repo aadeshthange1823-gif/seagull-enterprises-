@@ -1,0 +1,298 @@
+{
+  "entities": {
+    "CompanyConfig": {
+      "title": "CompanyConfig",
+      "description": "Company profile and first-time setup status for Seagull Enterprises Private Finance",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string" },
+        "publicName": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "ownerEmail": { "type": "string" },
+        "setupCompleted": { "type": "boolean" },
+        "preferredLanguage": { "type": "string", "enum": ["EN", "MR", "BOTH"] },
+        "lastBackupAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["companyName", "publicName", "contactPhone", "ownerUid", "ownerEmail", "setupCompleted", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Authoritative admin role record keyed by Firebase Auth UID",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "staffId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "adminSlot": { "type": "string", "enum": ["ADMIN_1", "ADMIN_2"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "staffId", "email", "displayName", "adminSlot", "active", "createdAt", "updatedAt"]
+    },
+    "ActiveStaffMarker": {
+      "title": "ActiveStaffMarker",
+      "description": "Authoritative active employee permission record keyed by Firebase Auth UID",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "staffId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "active": { "type": "boolean" },
+        "fieldMarketing": { "type": "boolean" },
+        "canGenerateAgreement": { "type": "boolean" },
+        "canEditOwnVisit": { "type": "boolean" },
+        "canViewAllCustomers": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "staffId", "email", "displayName", "active", "fieldMarketing", "canGenerateAgreement", "canEditOwnVisit", "canViewAllCustomers", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Company staff directory for 2 admins and 5 employees with role permissions and hashed staff PIN",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN_1", "ADMIN_2", "EMPLOYEE"] },
+        "googleEmail": { "type": "string" },
+        "authUid": { "type": "string" },
+        "mobile": { "type": "string" },
+        "designation": { "type": "string" },
+        "fieldMarketing": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "canGenerateAgreement": { "type": "boolean" },
+        "canEditOwnVisit": { "type": "boolean" },
+        "canViewAllCustomers": { "type": "boolean" },
+        "passwordHash": { "type": "string" },
+        "passwordSalt": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["username", "fullName", "role", "googleEmail", "authUid", "mobile", "designation", "fieldMarketing", "active", "canGenerateAgreement", "canEditOwnVisit", "canViewAllCustomers", "passwordHash", "passwordSalt", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Private finance customer profile and security asset details",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "address": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "vehicleDetails": { "type": "string" },
+        "financeCategory": { "type": "string", "enum": ["VEHICLE_MORTGAGE", "PROPERTY_LOCK_KEY", "PERSONAL_FINANCE", "PRIVATE_FINANCE"] },
+        "notes": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "assignedEmployeeUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "mobile", "address", "financeCategory", "createdByUid", "createdByName", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "New customer enquiry and follow-up tracking",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "serviceRequired": { "type": "string", "enum": ["VEHICLE_MORTGAGE", "PROPERTY_LOCK_KEY", "PERSONAL_FINANCE", "PRIVATE_FINANCE"] },
+        "enquiryDate": { "type": "string" },
+        "followUpDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "assignedEmployeeUid": { "type": "string" },
+        "assignedEmployeeName": { "type": "string" },
+        "status": { "type": "string", "enum": ["NEW", "FOLLOW_UP", "CONVERTED", "NOT_INTERESTED"] },
+        "createdByUid": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "mobile", "serviceRequired", "enquiryDate", "status", "createdByUid", "createdByName", "createdAt", "updatedAt"]
+    },
+    "AgreementDraft": {
+      "title": "AgreementDraft",
+      "description": "Master reusable agreement draft template editable only by authorized admins",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "bodyText": { "type": "string" },
+        "updatedByUid": { "type": "string" },
+        "updatedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "bodyText", "updatedByUid", "updatedByName", "createdAt", "updatedAt"]
+    },
+    "AgreementRecord": {
+      "title": "AgreementRecord",
+      "description": "Generated customer agreement snapshot",
+      "type": "object",
+      "properties": {
+        "agreementNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "financeCategory": { "type": "string", "enum": ["VEHICLE_MORTGAGE", "PROPERTY_LOCK_KEY", "PERSONAL_FINANCE", "PRIVATE_FINANCE"] },
+        "agreementDate": { "type": "string" },
+        "renderedContent": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["agreementNumber", "customerId", "customerName", "mobile", "financeCategory", "agreementDate", "renderedContent", "createdByUid", "createdByName", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily employee IN/OUT attendance event",
+      "type": "object",
+      "properties": {
+        "employeeUid": { "type": "string" },
+        "employeeStaffId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "employeeRole": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "inTimeMillis": { "type": "integer" },
+        "outTimeMillis": { "type": "integer" },
+        "inTimeLabel": { "type": "string" },
+        "outTimeLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["IN", "OUT", "LATE", "ABSENT", "CORRECTED"] },
+        "lateArrival": { "type": "boolean" },
+        "workingDurationMinutes": { "type": "integer" },
+        "correctionReason": { "type": "string" },
+        "correctedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employeeUid", "employeeStaffId", "employeeName", "employeeRole", "dateKey", "inTimeMillis", "outTimeMillis", "inTimeLabel", "outTimeLabel", "status", "lateArrival", "workingDurationMinutes", "createdAt", "updatedAt"]
+    },
+    "MarketingVisit": {
+      "title": "MarketingVisit",
+      "description": "Field marketing shop visit with optional photo and follow-up tracking",
+      "type": "object",
+      "properties": {
+        "employeeUid": { "type": "string" },
+        "employeeStaffId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "shopName": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "mobileConsent": { "type": "boolean" },
+        "area": { "type": "string" },
+        "address": { "type": "string" },
+        "visitDate": { "type": "string" },
+        "visitTimeLabel": { "type": "string" },
+        "purpose": { "type": "string" },
+        "discussionNotes": { "type": "string" },
+        "followUpRequired": { "type": "boolean" },
+        "followUpDate": { "type": "string" },
+        "hasPhoto": { "type": "boolean" },
+        "photoBase64": { "type": "string" },
+        "optionalLocationText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employeeUid", "employeeStaffId", "employeeName", "shopName", "area", "address", "visitDate", "visitTimeLabel", "purpose", "discussionNotes", "followUpRequired", "hasPhoto", "mobileConsent", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Direct payment entry and receipt record (no EMI/interest calculations)",
+      "type": "object",
+      "properties": {
+        "receiptNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "amountReceived": { "type": "number" },
+        "paymentDate": { "type": "string" },
+        "paymentMode": { "type": "string", "enum": ["CASH", "UPI", "BANK_TRANSFER", "OTHER"] },
+        "referenceNumber": { "type": "string" },
+        "notes": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["PENDING", "VERIFIED", "REJECTED"] },
+        "verifiedByUid": { "type": "string" },
+        "verifiedByName": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["receiptNumber", "customerId", "customerName", "mobile", "amountReceived", "paymentDate", "paymentMode", "verificationStatus", "createdByUid", "createdByName", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification for admins and employees",
+      "type": "object",
+      "properties": {
+        "targetRole": { "type": "string", "enum": ["ADMIN", "EMPLOYEE", "ALL"] },
+        "targetUid": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "actorName": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "timeLabel": { "type": "string" },
+        "readByUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetRole", "targetUid", "type", "title", "message", "actorName", "dateLabel", "timeLabel", "readByUids", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin audit log entry",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string" },
+        "entityType": { "type": "string" },
+        "entityId": { "type": "string" },
+        "summary": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "entityType", "entityId", "summary", "actorUid", "actorName", "actorRole", "createdAt"]
+    },
+    "BackupRecord": {
+      "title": "BackupRecord",
+      "description": "Metadata entry for exported/scheduled backups",
+      "type": "object",
+      "properties": {
+        "backupLabel": { "type": "string" },
+        "recordCountsSummary": { "type": "string" },
+        "backupType": { "type": "string", "enum": ["MANUAL_EXPORT", "SCHEDULED_AUTO", "RESTORE"] },
+        "createdByUid": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["backupLabel", "recordCountsSummary", "backupType", "createdByUid", "createdByName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/company_config/{docId}": { "schema": { "$ref": "#/entities/CompanyConfig" }, "description": "Main company configuration doc" },
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminMarker" }, "description": "Authoritative admin markers" },
+    "/active_staff/{uid}": { "schema": { "$ref": "#/entities/ActiveStaffMarker" }, "description": "Authoritative active employee permission markers" },
+    "/staff/{staffId}": { "schema": { "$ref": "#/entities/StaffMember" }, "description": "Staff accounts (2 admins + 5 employees)" },
+    "/customers/{customerId}": { "schema": { "$ref": "#/entities/Customer" }, "description": "Customer profiles" },
+    "/enquiries/{enquiryId}": { "schema": { "$ref": "#/entities/Enquiry" }, "description": "Customer enquiries" },
+    "/agreement_drafts/{draftId}": { "schema": { "$ref": "#/entities/AgreementDraft" }, "description": "Reusable master agreement draft" },
+    "/agreements/{agreementId}": { "schema": { "$ref": "#/entities/AgreementRecord" }, "description": "Generated customer agreements" },
+    "/attendance/{attendanceId}": { "schema": { "$ref": "#/entities/AttendanceRecord" }, "description": "Daily IN/OUT attendance logs" },
+    "/marketing_visits/{visitId}": { "schema": { "$ref": "#/entities/MarketingVisit" }, "description": "Field marketing visits" },
+    "/payments/{paymentId}": { "schema": { "$ref": "#/entities/PaymentRecord" }, "description": "Payment entries and receipts" },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/AppNotification" }, "description": "In-app notifications" },
+    "/audit_logs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable audit logs" },
+    "/backups/{backupId}": { "schema": { "$ref": "#/entities/BackupRecord" }, "description": "Backup metadata logs" }
+  }
+}

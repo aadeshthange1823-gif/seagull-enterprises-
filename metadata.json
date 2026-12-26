@@ -1,0 +1,6 @@
+{
+  "name": "Seagull Finance",
+  "description": "Private finance, agreement drafting, customer management, attendance tracking, marketing field visits, and payment records for SEAGULL ENTERPRISES PRIVATE FINANCE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

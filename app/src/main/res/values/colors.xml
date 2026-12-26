@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy_deep">#FF0B2540</color>
+    <color name="navy_primary">#FF0E2A47</color>
+    <color name="navy_surface">#FF133357</color>
+    <color name="gold_accent">#FFD4AF37</color>
+    <color name="gold_light">#FFF3E3A6</color>
+    <color name="pure_white">#FFFFFFFF</color>
+    <color name="off_white">#FFF6F8FB</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
